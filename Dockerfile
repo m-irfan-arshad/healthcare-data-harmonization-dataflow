@@ -51,7 +51,7 @@ RUN wget -O /tmp/protoc-3.14.0-linux-x86_64.zip https://github.com/protocolbuffe
 RUN mv /tmp/protoc/bin/protoc /usr/local/bin \
     && mv /tmp/protoc/include/* /usr/local/include
 
-RUN cp /usr/lib/jvm/java-11-openjdk-amd64 /usr/lib/jvm/java-11-openjdk-amd64 -r
+RUN cp /usr/lib/jvm/java-11-openjdk-amd64 /usr/lib/jvm/java-8-openjdk-amd64 -r
 
 # Copy source files into the container
 COPY . .
