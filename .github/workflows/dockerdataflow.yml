@@ -9,10 +9,15 @@ on:
 #  GKE_EMAIL: ${{ secrets.GKE_EMAIL }} 
 #  GKE_KEY: ${{ secrets.GKE_KEY }} 
 env:
-  GITHUB_SHA: ${{ github.sha }} 
-  GITHUB_REF: ${{ github.ref }} 
-  IMAGE: [IMAGE_NAME]
+  PROJECT_ID: ${{ secrets.GKE_PROJECT }}
+  GKE_CLUSTER: hl7-fhir-gke
+  GKE_ZONE: us-east4-a
   REGISTRY_HOSTNAME: gcr.io
+  IMAGE: DATAFLOW
+  
+  #GITHUB_SHA: ${{ github.sha }} 
+  #GITHUB_REF: ${{ github.ref }} 
+
 
 
 jobs:
