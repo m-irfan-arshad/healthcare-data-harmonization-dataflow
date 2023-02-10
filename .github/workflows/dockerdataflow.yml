@@ -13,7 +13,7 @@ env:
   GKE_CLUSTER: hl7-fhir-gke
   GKE_ZONE: us-east4-a
   REGISTRY_HOSTNAME: gcr.io
-  IMAGE: dataflow
+  IMAGE: dataflowjob
   
   GITHUB_SHA: ${{ github.sha }} 
   GITHUB_REF: ${{ github.ref }} 
@@ -56,5 +56,5 @@ jobs:
         export TAG=`echo $GITHUB_REF | awk -F/ '{print $NF}'`
         echo $TAG
          docker push "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/dataflowjob/"$IMAGE":"$TAG"
-        #docker tag "$REGISTRY_HOSTNAME"/"$IMAGE":"$TAG" "$REGISTRY_HOSTNAME"/"$IMAGE":latest
-        #docker push "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/dataflowjob/"$IMAGE":latest
+         docker tag $IMAGE  "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/dataflowjob/"$IMAGE":latest
+         docker push "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/dataflowjob/"$IMAGE":latest
