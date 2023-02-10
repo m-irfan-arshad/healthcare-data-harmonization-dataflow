@@ -67,6 +67,6 @@ jobs:
       run: |
         export TAG=`echo $GITHUB_REF | awk -F/ '{print $NF}'`
         echo $TAG
-         docker push "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/dataflowjob/"$IMAGE":"$TAG"
+         docker push "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/"$IMAGE":"$TAG"
          docker tag $IMAGE:$TAG  "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/"$IMAGE":latest
          docker push "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/"$IMAGE":latest
