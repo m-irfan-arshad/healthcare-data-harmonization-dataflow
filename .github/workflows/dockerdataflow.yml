@@ -28,7 +28,14 @@ jobs:
     - uses: actions/checkout@v2
     - name: Checkout
       uses: google-github-actions/setup-gcloud@main
-
+    - id: 'auth'
+      name: 'Authenticate to Google Cloud'
+      uses: 'google-github-actions/auth@v0'
+      with:
+        token_format: 'access_token'
+        workload_identity_provider: "projects/843125233393/locations/global/workloadIdentityPools/mt-gh-wif-pool-01/providers/mt-gh-provider-01"
+        service_account: ${{ secrets.TF_SA}}
+        
     # Setup gcloud CLI
     - uses: google-github-actions/setup-gcloud@main
       with:
@@ -39,8 +46,7 @@ jobs:
     - run: |
         # Set up docker to authenticate
         # via gcloud command-line tool.
-        gcloud auth activate-service-account devops-function-deploy@mt-hp-s-dev-b7e1.iam.gserviceaccount.com --key-file=$service_account_key
-        gcloud auth configure-docker
+        gcloud --quiet auth configure-docker
 
     # Build the Docker image
     - name: Build
