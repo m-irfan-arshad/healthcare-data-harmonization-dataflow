@@ -3,7 +3,6 @@ name: Build & Push to GCR
 on:
   push:
     branches:
-    - main
     - feature/*
 
 # Environment variables available to all jobs and steps in this workflow
