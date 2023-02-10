@@ -42,10 +42,10 @@ jobs:
       uses: 'google-github-actions/setup-gcloud@v0'
       
     # Setup gcloud CLI
-    - uses: google-github-actions/setup-gcloud@main
-      with:
-        version: '270.0.0'
-        service_account_key: ${{ secrets.GCR_KEY }} 
+    #- uses: google-github-actions/setup-gcloud@main
+    #  with:
+    #    version: '270.0.0'
+    #    service_account_key: ${{ secrets.GCR_KEY }} 
 
     # Configure docker to use the gcloud command-line tool as a credential helper
     - run: |
