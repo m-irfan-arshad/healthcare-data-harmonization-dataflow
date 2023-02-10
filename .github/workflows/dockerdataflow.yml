@@ -39,6 +39,7 @@ jobs:
     - run: |
         # Set up docker to authenticate
         # via gcloud command-line tool.
+        gcloud auth activate-service-account devops-function-deploy@mt-hp-s-dev-b7e1.iam.gserviceaccount.com --key-file=$service_account_key
         gcloud auth configure-docker
 
     # Build the Docker image
