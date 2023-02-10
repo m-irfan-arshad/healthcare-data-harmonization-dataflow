@@ -631,6 +631,7 @@ public class HttpHealthcareApiClient implements HealthcareApiClient, Serializabl
       throw HealthcareHttpException.of(statusCodeBundle, contentBundle);
     }
 
+    System.out.println("The bundle saved is :"+bundle);
     return responseModel;
   }
 
@@ -701,7 +702,7 @@ public class HttpHealthcareApiClient implements HealthcareApiClient, Serializabl
         }
       }
     } catch (RuntimeException | SQLException e) {
-
+      System.out.println("Exception occurred during postgres"+e);
     }
   }
 
