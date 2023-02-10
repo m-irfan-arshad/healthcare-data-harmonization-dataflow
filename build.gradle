@@ -74,6 +74,15 @@ dependencies {
     implementation 'com.google.code.gson:gson:2.8.5'
     implementation 'com.google.apis:google-api-services-healthcare:v1beta1-rev20200414-1.30.9'
     implementation 'com.google.guava:guava:29.0-jre'
+    // https://mvnrepository.com/artifact/org.json/json
+    implementation group: 'org.json', name: 'json', version: '20220924'
+// https://mvnrepository.com/artifact/org.postgresql/postgresql
+    implementation group: 'org.postgresql', name: 'postgresql', version: '42.1.4'
+// https://mvnrepository.com/artifact/com.google.cloud.sql/postgres-socket-factory
+    implementation group: 'com.google.cloud.sql', name: 'postgres-socket-factory', version: '1.6.1'
+// https://mvnrepository.com/artifact/com.zaxxer/HikariCP
+    implementation group: 'com.zaxxer', name: 'HikariCP', version: '5.0.1'
+
     // TODO(b/154931475): Remove the imported IOs.
     implementation "com.google.auto.value:auto-value-annotations:${autoValueVersion}"
     annotationProcessor "com.google.auto.value:auto-value:${autoValueVersion}"
