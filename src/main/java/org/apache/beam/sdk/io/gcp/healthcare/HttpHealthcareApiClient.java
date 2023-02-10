@@ -559,7 +559,7 @@ public class HttpHealthcareApiClient implements HealthcareApiClient, Serializabl
     URI uri;
     try {
       uri =
-          new URIBuilder(client.getRootUrl() + "v1beta1/" + fhirStore + "/fhir")
+          new URIBuilder(client.getRootUrl() + "v1/" + fhirStore + "/fhir")
               .setParameter("access_token", credentials.getAccessToken().getTokenValue())
               .build();
     } catch (URISyntaxException e) {
@@ -587,6 +587,38 @@ public class HttpHealthcareApiClient implements HealthcareApiClient, Serializabl
     }
     HttpBody responseModel = new HttpBody();
     responseModel.setData(content);
+
+    //saving Bundle
+    URI uriBundle;
+    try {
+      uriBundle =
+              new URIBuilder(client.getRootUrl() + "v1/" + fhirStore + "/fhir/Bundle")
+                      .setParameter("access_token", credentials.getAccessToken().getTokenValue())
+                      .build();
+    } catch (URISyntaxException e) {
+      LOG.error("URL error when making executeBundle /fhir/Bundle request to FHIR API. " + e.getMessage());
+      throw new IllegalArgumentException(e);
+    }
+
+    HttpUriRequest requestBundle =
+            RequestBuilder.post()
+                    .setUri(uriBundle)
+                    .setEntity(requestEntity)
+                    .addHeader("User-Agent", USER_AGENT)
+                    .addHeader("Content-Type", FHIRSTORE_HEADER_CONTENT_TYPE)
+                    .addHeader("Accept-Charset", FHIRSTORE_HEADER_ACCEPT_CHARSET)
+                    .addHeader("Accept", FHIRSTORE_HEADER_ACCEPT)
+                    .build();
+
+    HttpResponse responseBundle = httpClient.execute(requestBundle);
+    HttpEntity responseBundleEntity = responseBundle.getEntity();
+    String contentBundle = EntityUtils.toString(responseBundleEntity);
+    // Check 2XX code.
+    int statusCodeBundle = responseBundle.getStatusLine().getStatusCode();
+    if (!(statusCodeBundle / 100 == 2)) {
+      throw HealthcareHttpException.of(statusCodeBundle, contentBundle);
+    }
+
     return responseModel;
   }
 
