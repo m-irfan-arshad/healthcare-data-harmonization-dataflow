@@ -59,6 +59,13 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
 import javax.annotation.Nullable;
+import javax.sql.DataSource;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.util.Arrays;
+import java.util.List;
+import javax.sql.DataSource;
 import org.apache.beam.sdk.extensions.gcp.util.RetryHttpRequestInitializer;
 import org.apache.beam.sdk.util.ReleaseInfo;
 import org.apache.beam.vendor.guava.v26_0_jre.com.google.common.base.Strings;
@@ -74,9 +81,11 @@ import org.apache.http.impl.client.DefaultHttpRequestRetryHandler;
 import org.apache.http.impl.client.HttpClients;
 import org.apache.http.util.EntityUtils;
 import org.joda.time.Instant;
+import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
 /**
  * A client that talks to the Cloud Healthcare API through HTTP requests. This client is created
  * mainly to encapsulate the unserializable dependencies, since most generated classes are not
@@ -585,6 +594,9 @@ public class HttpHealthcareApiClient implements HealthcareApiClient, Serializabl
     if (!(statusCode / 100 == 2)) {
       throw HealthcareHttpException.of(statusCode, content);
     }
+
+    saveBundleToSQLTable(bundle);
+
     HttpBody responseModel = new HttpBody();
     responseModel.setData(content);
 
@@ -620,6 +632,77 @@ public class HttpHealthcareApiClient implements HealthcareApiClient, Serializabl
     }
 
     return responseModel;
+  }
+
+  private static DataSource pool;
+  private static String tableName;
+  private void saveBundleToSQLTable(String bundle) {
+
+
+    JSONObject bundleJsonObject = new JSONObject(bundle);
+    String patient_id = null;
+    String encounter_id = null;
+    String serviceRequest_id = null;
+    String appointment_id = null;
+    String bundle_id = bundleJsonObject.get("id").toString();
+    for (Object entryResource : bundleJsonObject.getJSONArray("entry")) {
+      JSONObject entryResourceJson = (JSONObject) entryResource;
+      JSONObject resourceInEntry = entryResourceJson.getJSONObject("resource");
+      String resourceType = resourceInEntry.getString("resourceType");
+
+      // initialize the resources
+      switch (resourceType) {
+        case "Patient":
+          patient_id =resourceInEntry.get("id").toString();
+          break;
+        case "Encounter":
+          encounter_id = resourceInEntry.get("id").toString();
+          break;
+        case "ServiceRequest":
+          serviceRequest_id = resourceInEntry.get("id").toString();
+          break;
+        case "Appointment":
+          appointment_id = resourceInEntry.get("id").toString();
+          break;
+      }
+    }
+
+
+    HikariConfig config = new HikariConfig();
+
+    config.setJdbcUrl("jdbc:postgres://34.86.179.52:5432/mirthdb");
+    config.setUsername("mirthdb"); // e.g. "root", "mysql"
+    config.setPassword("Curry000change"); // e.g. "my-password"
+    config.addDataSourceProperty("socketFactory", "com.google.cloud.sql.postgres.SocketFactory");
+    config.addDataSourceProperty("cloudSqlInstance", "mt-hp-s-dev-b7e1:us-east4:mirthdb");
+    try {
+      pool = new HikariDataSource(config);
+      tableName = "HL7TOFhirConverterLogs";
+      try (Connection conn = pool.getConnection()) {
+        String stmt =
+                "CREATE TABLE IF NOT EXISTS "
+                        + tableName
+                        + " ( log_id SERIAL NOT NULL,"
+                        + " bundle_id VARCHAR NOT NULL,"
+                        + " patient_id VARCHAR NOT NULL,"
+                        + " PRIMARY KEY (log_id) );";
+        try (PreparedStatement createTableStatement = conn.prepareStatement(stmt);) {
+          createTableStatement.execute();
+        }
+      }
+
+      try (Connection conn = pool.getConnection()) {
+        String stmt = String.format("INSERT INTO %s (bundle_id, patient_id) VALUES (?,?)", tableName);
+        try (PreparedStatement insertStmt = conn.prepareStatement(stmt)) {
+          insertStmt.setQueryTimeout(10);
+          insertStmt.setString(1, bundle_id);
+          insertStmt.setString(2, patient_id);
+          insertStmt.execute();
+        }
+      }
+    } catch (RuntimeException | SQLException e) {
+
+    }
   }
 
   /**
