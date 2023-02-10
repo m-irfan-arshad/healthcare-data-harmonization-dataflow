@@ -26,11 +26,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
 
-    #- name: Checkout
-    #  uses: google-github-actions/setup-gcloud@v0
-    - id: gcloud
-    -  uses: GoogleCloudPlatform/github-actions/setup-gcloud@master
-    +  uses: google-github-actions/setup-gcloud@master
+    - name: Checkout
+      uses: google-github-actions/setup-gcloud@master
+   # - id: gcloud
+   # -  uses: GoogleCloudPlatform/github-actions/setup-gcloud@master
+   # +  uses: google-github-actions/setup-gcloud@master
 
     # Setup gcloud CLI
     - uses: GoogleCloudPlatform/github-actions/setup-gcloud@main
