@@ -57,4 +57,4 @@ jobs:
         echo $TAG
         docker push "$REGISTRY_HOSTNAME"/"$IMAGE":"$TAG"
         docker tag "$REGISTRY_HOSTNAME"/"$IMAGE":"$TAG" "$REGISTRY_HOSTNAME"/"$IMAGE":latest
-        docker push "$REGISTRY_HOSTNAME"/"$IMAGE":latest
+        docker push "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/"$IMAGE":latest
