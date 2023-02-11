@@ -289,9 +289,9 @@ public class DicomToFhirStreamingRunner {
    */
   private void writeToFhirStore(PCollection<String> fhirResource, Options options) {
     FhirIO.Write.Result writeResults =
-        fhirResource
-            .apply(ParDo.of(new CreateFhirResourceBundle()))
-            .apply("WriteFHIRBundles", FhirIO.Write.executeBundles(options.getFhirStore()));
+            (FhirIO.Write.Result) fhirResource
+                .apply(ParDo.of(new CreateFhirResourceBundle()))
+                .apply("WriteFHIRBundles", FhirIO.Write.executeBundles(options.getFhirStore()));
 
     PCollection<HealthcareIOError<String>> failedWrites = writeResults.getFailedBodies();
 
