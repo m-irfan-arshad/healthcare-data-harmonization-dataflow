@@ -30,9 +30,7 @@ RUN echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] http://packages.c
     && curl https://packages.cloud.google.com/apt/doc/apt-key.gpg | \
     apt-key --keyring /usr/share/keyrings/cloud.google.gpg  add - \
     && apt-get update -y \
-    && apt-get install google-cloud-cli -y \
-    && apt-get install google-cloud-sdk -y \
-    && apt-get install google-cloud-sdk-gke-gcloud-auth-plugin -y
+    && apt-get install google-cloud-cli -y
 
 # Install SDKMAN for ease of installing Gradle
 RUN curl -s "https://get.sdkman.io" | bash
