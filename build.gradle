@@ -77,9 +77,9 @@ dependencies {
     // https://mvnrepository.com/artifact/org.json/json
     implementation group: 'org.json', name: 'json', version: '20220924'
 // https://mvnrepository.com/artifact/org.postgresql/postgresql
-    implementation group: 'org.postgresql', name: 'postgresql', version: '42.1.4'
+    implementation group: 'org.postgresql', name: 'postgresql', version: '42.5.3'
 // https://mvnrepository.com/artifact/com.google.cloud.sql/postgres-socket-factory
-    implementation group: 'com.google.cloud.sql', name: 'postgres-socket-factory', version: '1.6.1'
+    implementation group: 'com.google.cloud.sql', name: 'postgres-socket-factory', version: '1.10.0'
 // https://mvnrepository.com/artifact/com.zaxxer/HikariCP
     implementation group: 'com.zaxxer', name: 'HikariCP', version: '5.0.1'
 
