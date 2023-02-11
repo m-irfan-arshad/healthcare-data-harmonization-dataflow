@@ -225,9 +225,9 @@ public class Hl7v2ToFhirStreamingRunner {
       failedBodies = writeResult.getFailedBodies();
     } else {
       FhirIO.Write.Result writeResult =
-          mappedMessages
-              .apply(MapElements.into(TypeDescriptors.strings()).via(MappingOutput::getOutput))
-              .apply("WriteFHIRBundles", FhirIO.Write.executeBundles(options.getFhirStore()));
+              (FhirIO.Write.Result) mappedMessages
+                  .apply(MapElements.into(TypeDescriptors.strings()).via(MappingOutput::getOutput))
+                  .apply("WriteFHIRBundles", FhirIO.Write.executeBundles(options.getFhirStore()));
       failedBodies = writeResult.getFailedBodies();
     }
 
