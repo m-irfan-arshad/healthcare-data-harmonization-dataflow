@@ -671,7 +671,7 @@ public class HttpHealthcareApiClient implements HealthcareApiClient, Serializabl
 
     HikariConfig config = new HikariConfig();
 
-    config.setJdbcUrl("jdbc:postgres://34.86.179.52:5432/mirthdb");
+    config.setJdbcUrl(String.format("jdbc:postgresql:///%s", "mirthdb"));
     config.setUsername("mirthdb"); // e.g. "root", "mysql"
     config.setPassword("Curry000change"); // e.g. "my-password"
     config.addDataSourceProperty("socketFactory", "com.google.cloud.sql.postgres.SocketFactory");
