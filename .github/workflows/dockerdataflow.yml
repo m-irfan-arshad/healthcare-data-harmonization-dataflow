@@ -5,20 +5,15 @@ on:
     branches:
     - main
 
-# Environment variables available to all jobs and steps in this workflow
-#  GKE_EMAIL: ${{ secrets.GKE_EMAIL }} 
-#  GKE_KEY: ${{ secrets.GKE_KEY }} 
+# Environment variables available to all steps in this workflow
 env:
   PROJECT_ID: ${{ secrets.GKE_PROJECT }}
   GKE_CLUSTER: hl7-fhir-gke
   GKE_ZONE: us-east4-a
   REGISTRY_HOSTNAME: gcr.io
   IMAGE: dataflowjob
-  
   GITHUB_SHA: ${{ github.sha }} 
   GITHUB_REF: ${{ github.ref }} 
-
-
 
 jobs:
   setup-build-publish-deploy:
@@ -40,17 +35,10 @@ jobs:
         service_account: ${{ secrets.TF_SA}}
     - name: 'Set up Cloud SDK'
       uses: 'google-github-actions/setup-gcloud@v0'
-      
-    # Setup gcloud CLI
-    #- uses: google-github-actions/setup-gcloud@main
-    #  with:
-    #    version: '270.0.0'
-    #    service_account_key: ${{ secrets.GCR_KEY }} 
 
     # Configure docker to use the gcloud command-line tool as a credential helper
     - run: |
-        # Set up docker to authenticate
-        # via gcloud command-line tool.
+        # Set up docker to authenticate via gcloud command-line tool.
         gcloud --quiet auth configure-docker
 
     # Build the Docker image
@@ -67,6 +55,6 @@ jobs:
       run: |
         export TAG=`echo $GITHUB_REF | awk -F/ '{print $NF}'`
         echo $TAG
-         docker push "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/"$IMAGE":"$TAG"
-         docker tag $IMAGE:$TAG  "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/"$IMAGE":latest
+         #docker push "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/"$IMAGE":"$TAG"
+         docker tag "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/"$IMAGE":"$TAG"  "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/"$IMAGE":latest
          docker push "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/"$IMAGE":latest
