@@ -32,8 +32,10 @@ jobs:
       uses: 'google-github-actions/auth@v0'
       with:
         token_format: 'access_token'
-        workload_identity_provider: "projects/843125233393/locations/global/workloadIdentityPools/mt-gh-wif-pool-01/providers/mt-gh-provider-01"
-        service_account: ${{ secrets.TF_SA}}
+        #workload_identity_provider: "projects/843125233393/locations/global/workloadIdentityPools/mt-gh-wif-pool-01/providers/mt-gh-provider-01"
+        #service_account: ${{ secrets.TF_SA}}
+        workload_identity_provider: "projects/1016022223618/locations/global/workloadIdentityPools/mt-hp-s-dev/providers/mt-hp-s-dev"
+        service_account: github-actions-bot@mt-hp-s-dev-b7e1.iam.gserviceaccount.com
     - name: 'Set up Cloud SDK'
       uses: 'google-github-actions/setup-gcloud@v0'
 
