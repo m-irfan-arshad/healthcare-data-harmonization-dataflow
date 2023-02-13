@@ -7,9 +7,9 @@ metadata:
 spec:
  containers:
  - command:
-   - /usr/local/openjdk-11/bin/java
-   - -jar
-   - /root/converter-0.1.0-all.jar
+   #- /usr/local/openjdk-11/bin/java
+   #- -jar
+   #- /root/converter-0.1.0-all.jar
    - --pubSubSubscription=projects/mt-hp-s-dev-b7e1/subscriptions/hl7subscription
    - --readErrorPath=gs://mt-hp-s-dev-b7e1-df-pipeline/read/read_error.txt
    - --writeErrorPath=gs://mt-hp-s-dev-b7e1-df-pipeline/write/write_error.txt
