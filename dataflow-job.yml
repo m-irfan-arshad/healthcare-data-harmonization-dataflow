@@ -10,12 +10,12 @@ spec:
    #- /usr/local/openjdk-11/bin/java
    #- -jar
    #- /root/converter-0.1.0-all.jar
-   - --pubSubSubscription=projects/mt-hp-s-dev-b7e1/subscriptions/hl7subscription
-   - --readErrorPath=gs://mt-hp-s-dev-b7e1-df-pipeline/read/read_error.txt
-   - --writeErrorPath=gs://mt-hp-s-dev-b7e1-df-pipeline/write/write_error.txt
-   - --mappingErrorPath=gs://mt-hp-s-dev-b7e1-df-pipeline/mapping/mapping_error.txt
-   - --mappingPath=gs://mt-hp-s-dev-b7e1-df-pipeline/mapping_configs/hl7v2_fhir_r4/configurations/main.textproto
-   - --fhirStore=projects/mt-hp-s-dev-b7e1/locations/us-east4/datasets/datastore/fhirStores/fhirstore
+   #- --pubSubSubscription=projects/mt-hp-s-dev-b7e1/subscriptions/hl7subscription
+   #- --readErrorPath=gs://mt-hp-s-dev-b7e1-df-pipeline/read/read_error.txt
+   #- --writeErrorPath=gs://mt-hp-s-dev-b7e1-df-pipeline/write/write_error.txt
+   #- --mappingErrorPath=gs://mt-hp-s-dev-b7e1-df-pipeline/mapping/mapping_error.txt
+   #- --mappingPath=gs://mt-hp-s-dev-b7e1-df-pipeline/mapping_configs/hl7v2_fhir_r4/configurations/main.textproto
+   #- --fhirStore=projects/mt-hp-s-dev-b7e1/locations/us-east4/datasets/datastore/fhirStores/fhirstore
    - --runner=DataflowRunner
    - --project=mt-hp-s-dev-b7e1
    - --region=us-east4
