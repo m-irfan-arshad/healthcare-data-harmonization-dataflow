@@ -3,7 +3,7 @@ name: Build & Push to GCCR
 on:
   push:
     branches:
-    - main
+    - feature
 
 # Environment variables available to all steps in this workflow
 env:
