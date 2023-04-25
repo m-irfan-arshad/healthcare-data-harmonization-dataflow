@@ -8,6 +8,7 @@ on:
 # Environment variables available to all steps in this workflow
 env:
   PROJECT_ID: ${{ secrets.GKE_PROJECT }}
+  PROJECT_ID_STG: mt-gcp-integration-stg-9e8c
   GKE_CLUSTER: hl7-fhir-gke
   GKE_ZONE: us-east4-a
   REGISTRY_HOSTNAME: gcr.io
@@ -63,6 +64,9 @@ jobs:
         docker build -t "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/"$IMAGE":"$TAG" \
           --build-arg GITHUB_SHA="$GITHUB_SHA" \
           --build-arg GITHUB_REF="$GITHUB_REF" .
+        #docker build -t "$REGISTRY_HOSTNAME"/"$PROJECT_ID_STG"/"$IMAGE":"$TAG" \
+         # --build-arg GITHUB_SHA="$GITHUB_SHA" \
+          #--build-arg GITHUB_REF="$GITHUB_REF" .
 
     # Push the Docker image to Google Container Registry
     - name: Publish
@@ -71,8 +75,9 @@ jobs:
         echo $TAG
          #docker push "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/"$IMAGE":"$TAG"
          docker tag "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/"$IMAGE":"$TAG"  "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/"$IMAGE":latest
+         docker tag "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/"$IMAGE":"$TAG"  "$REGISTRY_HOSTNAME"/"$PROJECT_ID_STG"/"$IMAGE":latest
          docker push "$REGISTRY_HOSTNAME"/"$PROJECT_ID"/"$IMAGE":latest
-
+         docker push "$REGISTRY_HOSTNAME"/"$PROJECT_ID_STG"/"$IMAGE":latest
     # Get the GKE credentials so we can deploy to the cluster
     - run: |-
           gcloud container clusters get-credentials "$GKE_CLUSTER" --zone "$GKE_ZONE"
